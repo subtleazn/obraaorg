@@ -47,21 +47,11 @@
 	
 	<b:include data='blog' name='all-head-content'/>
 </b:if>		
-	<title>
-		<b:if cond='data:blog.pageType == &quot;index&quot;'>
-			<data:blog.pageTitle/> - Empowering Asians in America
-		<b:else/>
-			<b:if cond='data:blog.pageType != &quot;error_page&quot;'>
-				<b:if cond='false'><!--dis-blog-title-from-item-title-start--></b:if><b:if cond='false'><b:if cond='false'><!--dis-blog-title-from-item-title-end--></b:if>
-					<data:blog.pageName/>
-				<b:else/>
-					<data:blog.pageName/> | <data:blog.title/>
-				</b:if>
-			<b:else/>
-				404 | <data:blog.title/>
-			</b:if>
-		</b:if>
-	</title>
+    <b:if cond='data:view.isHomepage'>
+      <title><data:blog.title.escaped/></title>
+    <b:else/>
+      <title><data:view.title.escaped/> - <data:blog.title.escaped/></title>
+    </b:if>
 
 	<b:comment>
 	<!-- don't need to provide og:title and og:description manually, 
